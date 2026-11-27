@@ -70,7 +70,28 @@
   }
 
   /* ── 설정 ────────────────────────────────── */
+  function applyHashSetup() {
+    try {
+      var hash = global.location && global.location.hash ? global.location.hash : '';
+      if (!hash || hash.indexOf('#setup=') !== 0) return;
+      var params = new URLSearchParams(hash.slice(7));
+      var url = (params.get('url') || '').trim();
+      var key = (params.get('key') || '').trim();
+      var room = (params.get('room') || '').trim();
+      if (!url || !key) return;
+      var cur = readJson(PREFIX + 'settings', null) || {};
+      cur.supabaseUrl = url;
+      cur.supabaseAnonKey = key;
+      if (room) cur.roomKey = room;
+      writeJson(PREFIX + 'settings', cur);
+      if (global.history && global.history.replaceState) {
+        global.history.replaceState(null, '', global.location.pathname + global.location.search);
+      }
+    } catch (e) {}
+  }
+
   function loadSettings() {
+    applyHashSetup();
     var base = {};
     var def = global.DOJO_CONFIG || {};
     for (var k in def) base[k] = def[k];
