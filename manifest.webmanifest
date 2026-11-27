@@ -1,0 +1,20 @@
+{
+  "name": "사랑가득 AI 단톡방",
+  "short_name": "사랑가득 비서실",
+  "description": "사랑가득합기도 관장님 전용 AI 단톡방 — 피클·부이·키링·제미나이",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF6EC",
+  "theme_color": "#FBF5E9",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
